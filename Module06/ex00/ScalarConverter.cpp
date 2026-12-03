@@ -33,7 +33,6 @@ static bool is_valid_literal(const std::string &s)
 
 	bool has_digit = false;
 	bool has_dot = false;
-	bool has_exp = false;
 
 	while (i < len)
 	{
@@ -43,19 +42,10 @@ static bool is_valid_literal(const std::string &s)
 			has_digit = true;
 			i++;
 		}
-		else if (c == '.' && !has_dot && !has_exp)
+		else if (c == '.' && !has_dot)
 		{
 			has_dot = true;
 			i++;
-		}
-		else if ((c == 'e' || c == 'E') && !has_exp && has_digit)
-		{
-			has_exp = true;
-			i++;
-			if (i < len && (s[i] == '+' || s[i] == '-'))
-				i++;
-			if (i >= len || !isdigit(s[i]))
-				return false;
 		}
 		else if ((c == 'f' || c == 'F') && has_digit && i + 1 == len)
 		{

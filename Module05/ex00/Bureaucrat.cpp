@@ -19,16 +19,11 @@ Bureaucrat::Bureaucrat( const std::string& name, int grade ) : _name(name), _gra
 	}
 }
 
-Bureaucrat::Bureaucrat( const Bureaucrat& other ) {
+Bureaucrat::Bureaucrat( const Bureaucrat& other ) : _name(other._name), _grade(other._grade) {
 	std::cout << "Bureaucrat " << _name << " copy ctor called.\n";
-	_grade = other._grade;
 }
 
-Bureaucrat& Bureaucrat::operator=( const Bureaucrat& other ) {
-	std::cout << "Bureaucrat " << _name << " copy assignment ctor called.\n";
-	if (this != &other) {
-		_grade = other._grade;
-	}
+const Bureaucrat& Bureaucrat::operator=( const Bureaucrat& ) const {
 	return *this;
 }
 

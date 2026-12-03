@@ -8,6 +8,7 @@ int main() {
 	Intern noob = Intern();
 	AForm *shrub = noob.makeForm("shrubbery creation", "zozo");
 	Bureaucrat pro = Bureaucrat("pro", 2);
+	pro.signForm(*shrub);
 	shrub->execute(pro);
 	delete shrub;
 }

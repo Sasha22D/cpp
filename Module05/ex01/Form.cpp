@@ -8,7 +8,7 @@ const char* Form::GradeTooLowException::what() const throw() {
 	return "Grade is too low.\n";
 }
 
-Form::Form(const std::string& name, int grade_to_sign, int grade_to_exec) : _name(name), _grade_to_sign(grade_to_sign), _grade_to_exec(grade_to_exec) {
+Form::Form(const std::string& name, int grade_to_sign, int grade_to_exec) : _name(name), _is_signed(false), _grade_to_sign(grade_to_sign), _grade_to_exec(grade_to_exec) {
 	std::cout << "Form " << _name << " ctor called.\n";
 	if (_grade_to_sign > 150 || _grade_to_exec > 150) {
 		throw GradeTooLowException();

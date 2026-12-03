@@ -23,9 +23,7 @@ AForm::AForm(const AForm& other): _name(other._name), _is_signed(other._is_signe
 	std::cout << "AForm " << _name << " copy ctor called.\n";	
 }
 
-AForm& AForm::operator=(const AForm& other) {
-	std::cout << "AForm copy assignment ctor called.\n";
-	if (this != &other) {}
+const AForm& AForm::operator=(const AForm&) const {
 	return *this;
 }
 

@@ -9,6 +9,8 @@ PresidentialPardonForm::~PresidentialPardonForm() {
 }
 
 void PresidentialPardonForm::execute(const Bureaucrat& executor) const {
+	if (!getSignedStatus())
+		throw AForm::FormNotSignedException();
 	if (executor.getGrade() <= getGradeToExec()) {
 		std::cout << executor.getName() << " executed " << getName() << ".\n";
 

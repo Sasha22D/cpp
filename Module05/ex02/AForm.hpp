@@ -17,6 +17,9 @@ public:
 	class GradeTooLowException: public std::exception {
 		const char* what() const throw();
 	};
+	class FormNotSignedException: public std::exception {
+		const char* what() const throw();
+	};
 	AForm( const std::string& name, int grade_to_sign, int grade_to_exec );
 	AForm( const AForm& other );
 	const AForm& operator=( const AForm& other ) const;

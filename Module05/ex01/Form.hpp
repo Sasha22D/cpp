@@ -19,7 +19,7 @@ public:
 	};
 	Form( const std::string& name, int grade_to_sign, int grade_to_exec );
 	Form( const Form& other );
-	Form& operator=( const Form& other );
+	const Form& operator=( const Form& other ) const;
 	~Form();
 	void beSigned( Bureaucrat& signer );
 	const std::string& getName() const;

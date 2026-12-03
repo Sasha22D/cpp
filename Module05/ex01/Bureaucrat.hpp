@@ -21,7 +21,7 @@ public:
 	};
 	Bureaucrat( const std::string& name, int grade );
 	Bureaucrat( const Bureaucrat& other );
-	Bureaucrat& operator=( const Bureaucrat& other );
+	const Bureaucrat& operator=( const Bureaucrat& other ) const;
 	~Bureaucrat();
 	void signForm( Form& form );
 	void incrementGrade();

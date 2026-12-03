@@ -23,9 +23,7 @@ Form::Form(const Form& other): _name(other._name), _is_signed(other._is_signed),
 	std::cout << "Form " << _name << " copy ctor called.\n";	
 }
 
-Form& Form::operator=(const Form& other) {
-	std::cout << "Form copy assignment ctor called.\n";
-	if (this != &other) {}
+const Form& Form::operator=(const Form&) const {
 	return *this;
 }
 

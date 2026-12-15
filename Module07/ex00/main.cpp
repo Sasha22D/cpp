@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string>
 #include "whatever.hpp"
 
 int main()
@@ -27,6 +28,14 @@ int main()
 	char c1 = 'a', c2 = 'z';
 	swap(c1, c2);
 	std::cout << "After swap: c1 = " << c1 << ", c2 = " << c2 << std::endl;
+
+	// Test with std::string (comme dans l'exemple du sujet)
+	std::string s1 = "chaine1";
+	std::string s2 = "chaine2";
+	swap(s1, s2);
+	std::cout << "s1 = " << s1 << ", s2 = " << s2 << std::endl;
+	std::cout << "min( s1, s2 ) = " << ::min(s1, s2) << std::endl;
+	std::cout << "max( s1, s2 ) = " << ::max(s1, s2) << std::endl;
 
 	return 0;
 }
